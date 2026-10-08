@@ -1,3 +1,6 @@
+* {
+    box-sizing: border-box;
+}
 body {
     font-family: Arial, sans-serif;
     background-color:rgb(251, 251, 175);
@@ -20,17 +23,26 @@ form {
 }
 
 input {
-    width: 300px;
+    width: 100%;
     padding: 10px;
-    border: 1px solid rgb(15, 14, 14);
+    box-sizing: border-box  ;
+}
+input:focus{
+    border: 2px solid blue;
+    outline:none;
+}
+button {
+    background-color: cornflowerblue;
+    color: white;
 }
 
-button {
-    padding: 10px 20px;
-    border: 1px solid black;
-    cursor: pointer;
-    background-color:cornflowerblue;
-
+button:hover {
+    background-color: darkblue;
+}
+@media (max-width: 600px) {
+    .navigation {
+        flex-direction: column;
+    }
 }
 
 .navigation {
@@ -38,4 +50,25 @@ button {
     justify-content: center;
     align-items: center;
     gap: 20px;
+}
+
+#page-title{
+    color: blue;
+}
+
+.contact {
+    background-color: white;
+    padding: 15px;
+    border: 1px solid black;
+}
+
+.contact h3 {
+    margin-top: 0;
+}
+
+.contact p {
+    margin: 5px 0;
+}
+.navigation a:hover {
+    color: rgb(5, 5, 52);
 }

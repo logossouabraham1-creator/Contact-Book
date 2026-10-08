@@ -28,7 +28,7 @@
             <h2>Saved Contacts</h2>
             {% for person in contacts %}
             <div>
-                <p>{{ person["first_name"] }} {{ person["last_name"] }} </p>
+                <p id="page-title">{{ person["first_name"] }} {{ person["last_name"] }} </p>
                 <p>Email: {{ person["email"] }}</p>
                 <p>Phone: {{ person["phone"] }}</p>
                 <a href="/delete/{{ loop.index0 }}">Delete</a>

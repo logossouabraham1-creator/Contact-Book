@@ -36,7 +36,7 @@ def add_contact():
 
 @app.route("/About")
 def about_us():
-    return "Created in 2026"
+    return render_template("for_app_about.html")
 
     
 if __name__ == "__main__":
