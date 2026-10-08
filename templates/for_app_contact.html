@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <header>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </header>
+    <body>
+        <nav class="navigation">
+            <a href="/">Home</a>
+            <a href="/contacts">Contacts</a>
+            <a href="/About">About us</a>
+        </nav>
+        <h1> Saved Contacts</h1>
+        {% for person in contacts %}
+            <div>
+                <p>{{ person["first_name"] }} {{ person["last_name"] }} </p>
+                <p>Email: {{ person["email"] }}</p>
+                <p>Phone: {{ person["phone"] }}</p>
+                <a href="/delete/{{ loop.index0 }}">Delete</a>
+                <p>----------------------------</p>
+            </div>
+            {% endfor %}
+    </body>
+</html>

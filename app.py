@@ -1,13 +1,21 @@
 from flask import Flask ,render_template,request,redirect
 app = Flask(__name__)
 
+contact_list = []
+
 @app.route("/")
 def home():
-    return render_template("for_app.html")
+    return render_template("Home.html",contacts=contact_list)
 
 @app.route("/contacts")
 def contacts():
-    return "Created by Grace"
+    return render_template("for_app_contact.html",contacts=contact_list)
+
+@app.route("/delete/<int:index>")
+def delete_contact(index):
+    contact_list.pop(index)
+
+    return redirect("/")
 
 @app.route("/contacts",methods=["POST"])
 def add_contact():
@@ -15,7 +23,21 @@ def add_contact():
     last_name = request.form["last_name"]
     email = request.form["email"]
     phone = request.form["phone"]
-    return f"Name: {first_name} {last_name},Email: {email},Phone: {phone}."
+
+    contact = {
+        "first_name" : first_name,
+        "last_name":last_name,
+        "email":email,
+        "phone":phone
+    }
+    contact_list.append(contact)
+
+    return redirect("/")
+
+@app.route("/About")
+def about_us():
+    return "Created in 2026"
+
     
 if __name__ == "__main__":
     app.run(debug=True)
