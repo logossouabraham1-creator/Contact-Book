@@ -31,13 +31,9 @@ input:focus{
     border: 2px solid blue;
     outline:none;
 }
-button {
-    background-color: cornflowerblue;
-    color: white;
-}
-
 button:hover {
     background-color: darkblue;
+    transform: scale(1.05);
 }
 @media (max-width: 600px) {
     .navigation {

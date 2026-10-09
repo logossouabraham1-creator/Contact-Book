@@ -13,16 +13,18 @@
         <h1>Contact Book</h1>
         <h2>Welcome to Contact book</h2>
         <h2>Add Contact</h2>
-        <form method="post" action="/contacts">
+        <form id="contact-form" method="post" action="/contacts">
             <label for="first_name">First_name</label>
             <input type="text" id="first_name" name="first_name" required>
             <label for="last_name">Last_name</label>
             <input type="text" id="last_name" name="last_name" required>
-            <label for="mail">Email</label>
-            <input type="email" id="mail" name="email" required>
+            <p id="form-message"></p>
+            <p id="name-preview">Your full name will appear here.</p>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
             <label for="phone">Phone</label>
             <input type="tel" id="phone" name="phone">
-            <button type="submit">Add contact</button>
+            <button id="add-button" type="submit">Add contact</button>
         </form>
 
             <h2>Saved Contacts</h2>
@@ -35,5 +37,7 @@
                 <p>----------------------------</p>
             </div>
             {% endfor %}
+            <script src="{{ url_for('static',filename='script.js')}}"></script>
     </body>
+    <link >
 </html>
