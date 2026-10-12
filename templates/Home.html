@@ -12,8 +12,8 @@
         <a class="brand" href="/">Contact Book</a>
         <nav class="navigation" aria-label="Main navigation">
             <a href="/">Home</a>
-            <a href="/About">About</a>
             <a href="/contacts">Contacts</a>
+            <a href="/About">About</a>
         </nav>
     </header>
     <main class="page-container">
@@ -111,9 +111,6 @@
                 class="card preview-card"
                 aria-label="Contact preview and form status"
             >
-                <div class="preview-icon" aria-hidden="true">
-                    👤
-                </div>
                 <p class="panel-label">
                     NAME PREVIEW
                 </p>
@@ -142,7 +139,7 @@
             <div class="saved-heading">
                 <div>
                     <p class="eyebrow">
-                        YOUR ADDRESS BOOK
+                        YOUR CONTACT BOOK
                     </p>
                     <h2>Saved Contacts</h2>
                 </div>
@@ -196,9 +193,6 @@
             <!-- SHOW THIS WHEN THERE ARE NO CONTACTS -->
             {% else %}
             <div class="empty-state">
-                <div class="empty-icon" aria-hidden="true">
-                    📇
-                </div>
                 <h3>No contacts yet</h3>
                 <p>
                     Your saved contacts will appear here after
@@ -210,9 +204,7 @@
     </main>
     <!-- FOOTER -->
     <footer class="site-footer">
-        <p>
-            Contact Book · Keep your important connections close.
-        </p>
+        <p>Contact Book · Keep your important connections close.</p>
     </footer>
     <!-- JAVASCRIPT -->
     <script src="{{ url_for('static', filename='script.js') }}"></script>

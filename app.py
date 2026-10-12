@@ -5,11 +5,11 @@ contact_list = []
 # HOME PAGE
 @app.route("/")
 def home():
-    return render_template("for_app.html", contacts=contact_list)
+    return render_template("Home.html", contacts=contact_list)
 # CONTACTS PAGE
 @app.route("/contacts")
 def contacts():
-    return render_template("for_app.html", contacts=contact_list)
+    return render_template("contact.html", contacts=contact_list)
 # ADD A CONTACT
 @app.route("/contacts", methods=["POST"])
 def add_contact():
@@ -39,6 +39,6 @@ def delete_contact(index):
 # ABOUT PAGE
 @app.route("/About")
 def about_us():
-    return render_template("for_app_about.html")
+    return render_template("about.html")
 if __name__ == "__main__":
     app.run(debug=True)

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Saved Contacts</title>
+            <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+        <header>
+            <nav class="navigate-about">
+                <a href="/">Home</a>
+                <a href="/contacts">Contacts</a>
+                <a href="/About">About us</a>
+            </nav>
+        </header>
+        <main class="contact-body">
+            <h1 class="about-text"> Saved Contacts</h1>
+                <section class="saved-section">
+                    <div class="saved-heading">
+                        <span class="contact-count">
+                            {{ contacts|length }} saved
+                        </span>
+                    </div>
+                    <!-- SHOW CONTACTS WHEN THE LIST IS NOT EMPTY -->
+                    {% if contacts %}
+                    <div class="contacts-table-wrap">
+                        <table class="contacts-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for person in contacts %}
+                                <tr>
+                                    <!-- CONTACT NAME -->
+                                    <td class="contact-name">
+                                        {{ person["first_name"] }}
+                                        {{ person["last_name"] }}
+                                    </td>
+                                    <!-- CONTACT EMAIL -->
+                                    <td>
+                                        {{ person["email"] }}
+                                    </td>
+                                    <!-- CONTACT PHONE -->
+                                    <td>
+                                        {{ person["phone"] or "—" }}
+                                    </td>
+                                    <!-- DELETE CONTACT -->
+                                    <td>
+                                        <a
+                                            class="delete-link"
+                                            href="/delete/{{ loop.index0 }}"
+                                            onclick="return confirm('Are you sure you want to delete this contact?')"
+                                        >
+                                            Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- SHOW THIS WHEN THERE ARE NO CONTACTS -->   
+                    {% else %}
+                    <div class="empty-state">
+                        <h3>No contacts yet</h3>
+                        <p>
+                            Your saved contacts will appear here after
+                            you add your first one.
+                        </p>
+                    </div>
+                    {% endif %}
+                </section>
+            <script src="{{ url_for('static', filename='script.js') }}"></script>
+        </main> 
+    </body>
+</html>

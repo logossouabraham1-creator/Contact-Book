@@ -25,6 +25,11 @@ body {
     line-height: 1.6;
 }
 
+/* Contact body */
+.contact-body {
+    width: min(1080px, calc(100% - 40px));
+    margin: 0 auto;
+}
 /* Navigation */
 .site-header {
     min-height: 70px;
@@ -37,6 +42,11 @@ body {
     border-bottom: 3px solid #789784;
 }
 
+
+.about-text {
+    text-align: center;
+}
+
 .brand {
     color: var(--white);
     font-size: 1.25rem;
@@ -45,6 +55,24 @@ body {
     white-space: nowrap;
 }
 
+.navigate-about {
+    min-height: 70px;
+    padding: 0 7%;
+    background: var(--navy);
+    display: flex;
+    align-items: center ;
+    gap: 25px;
+    border-bottom: 3px solid #789784;
+}
+.navigate-about a {
+    color: #0b71c4;
+    font-size: 0.93rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.navigate-about a:hover{
+    color: var(--white);
+}
 .navigation {
     display: flex;
     align-items: center;
@@ -52,7 +80,7 @@ body {
 }
 
 .navigation a {
-    color: #e2e8ed;
+    color: #0b71c4;
     font-size: 0.93rem;
     text-decoration: none;
     transition: color 0.2s ease;
