@@ -1,8 +1,7 @@
-/* General page styling */
+/* GENERAL PAGE STYLING */
 * {
     box-sizing: border-box;
 }
-
 :root {
     --navy: #24374b;
     --blue: #416a86;
@@ -15,7 +14,6 @@
     --green: #42745d;
     --red: #b4433c;
 }
-
 body {
     margin: 0;
     background: var(--background);
@@ -24,13 +22,7 @@ body {
     font-size: 15px;
     line-height: 1.6;
 }
-
-/* Contact body */
-.contact-body {
-    width: min(1080px, calc(100% - 40px));
-    margin: 0 auto;
-}
-/* Navigation */
+/* NAVIGATION */
 .site-header {
     min-height: 70px;
     padding: 0 7%;
@@ -41,12 +33,6 @@ body {
     gap: 25px;
     border-bottom: 3px solid #789784;
 }
-
-
-.about-text {
-    text-align: center;
-}
-
 .brand {
     color: var(--white);
     font-size: 1.25rem;
@@ -54,54 +40,30 @@ body {
     text-decoration: none;
     white-space: nowrap;
 }
-
-.navigate-about {
-    min-height: 70px;
-    padding: 0 7%;
-    background: var(--navy);
-    display: flex;
-    align-items: center ;
-    gap: 25px;
-    border-bottom: 3px solid #789784;
-}
-.navigate-about a {
-    color: #0b71c4;
-    font-size: 0.93rem;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-.navigate-about a:hover{
-    color: var(--white);
-}
 .navigation {
     display: flex;
     align-items: center;
     gap: 28px;
 }
-
 .navigation a {
-    color: #0b71c4;
+    color: #e2e8ed;
     font-size: 0.93rem;
     text-decoration: none;
     transition: color 0.2s ease;
 }
-
-.navigation a:hover {
+.navigation a:hover,
+.navigation a:focus {
     color: var(--white);
 }
-
-/* Main content */
+/* MAIN CONTENT */
 .page-container {
     width: min(1080px, calc(100% - 40px));
     margin: 0 auto;
 }
-
-/* Welcome heading */
 .welcome-section {
     padding: 35px 0 28px;
     text-align: center;
 }
-
 .eyebrow {
     margin: 0 0 6px;
     color: var(--blue);
@@ -109,44 +71,37 @@ body {
     font-weight: 700;
     letter-spacing: 1px;
 }
-
 .welcome-section h1 {
     margin: 0;
     color: var(--navy);
     font-size: 2.3rem;
     line-height: 1.25;
 }
-
 .welcome-text {
     margin: 9px 0 0;
     color: var(--muted);
     font-size: 0.96rem;
 }
-
-/* Form and preview layout */
+/* FORM AND PREVIEW LAYOUT */
 .contact-workspace {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
     align-items: start;
     gap: 24px;
 }
-
 .card {
     min-width: 0;
     background: var(--white);
     border: 1px solid var(--border);
     border-radius: 8px;
 }
-
-/* Add contact form */
+/* ADD CONTACT FORM */
 .form-card {
     padding: 25px 27px;
 }
-
 .section-heading {
     margin-bottom: 22px;
 }
-
 .section-heading h2,
 .saved-heading h2 {
     margin: 0;
@@ -154,14 +109,13 @@ body {
     font-size: 1.3rem;
     line-height: 1.4;
 }
-
 .section-heading p {
     margin: 5px 0 0;
     color: var(--muted);
     font-size: 0.9rem;
 }
-
-#contact-form {
+#contact-form,
+#edit-contact-form {
     display: flex;
     flex-direction: column;
     gap: 15px;
@@ -170,26 +124,23 @@ body {
     border: none;
     background: transparent;
 }
-
 .form-field {
     display: flex;
     flex-direction: column;
     gap: 5px;
 }
-
 .form-field label {
     color: #344054;
     font-size: 0.88rem;
     font-weight: 600;
 }
-
 .form-field label span {
     color: var(--red);
 }
-
 .form-field input {
     display: block;
     width: 100%;
+    min-width: 0;
     height: 44px;
     margin: 0;
     padding: 0 12px;
@@ -201,18 +152,16 @@ body {
     font-size: 0.93rem;
     outline: none;
 }
-
 .form-field input::placeholder {
     color: #9ba3a9;
 }
-
 .form-field input:focus {
     border-color: var(--blue);
-    box-shadow: 0 0 0 2px rgba(65, 106, 134, 0.12);
+    box-shadow: 0 0 0 2px rgba(65,106,134,0.12);
 }
-
-/* Add Contact button */
+/* BUTTONS */
 .primary-button {
+    display: block;
     width: 100%;
     min-height: 44px;
     margin-top: 2px;
@@ -227,42 +176,24 @@ body {
     cursor: pointer;
     transition: background 0.2s ease;
 }
-
 .primary-button:hover {
     background: var(--blue-hover);
 }
-
 .primary-button:focus-visible {
     outline: 2px solid var(--blue);
     outline-offset: 3px;
 }
-
 .required-note {
     margin: -7px 0 0;
     color: var(--muted);
     font-size: 0.8rem;
 }
-
-/* Name preview panel */
+/* NAME PREVIEW */
 .preview-card {
-    padding: 25px 27px;
     min-height: 310px;
-    background: #ffffff;
+    padding: 25px 27px;
+    background: var(--white);
 }
-
-.preview-icon {
-    display: flex;
-    width: 48px;
-    height: 48px;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 22px;
-    background: #edf2ed;
-    border: 1px solid #d8e1d9;
-    border-radius: 7px;
-    font-size: 1.4rem;
-}
-
 .panel-label {
     margin: 0 0 7px;
     color: var(--muted);
@@ -270,7 +201,6 @@ body {
     font-weight: 700;
     letter-spacing: 1px;
 }
-
 #name-preview {
     min-height: 42px;
     margin: 0;
@@ -280,14 +210,12 @@ body {
     line-height: 1.4;
     overflow-wrap: anywhere;
 }
-
 .panel-divider {
     height: 1px;
     margin: 22px 0 18px;
     background: var(--border);
 }
-
-/* Form status messages */
+/* FORM STATUS */
 .form-message {
     margin: 0;
     color: #92702b;
@@ -295,15 +223,12 @@ body {
     font-weight: 600;
     overflow-wrap: anywhere;
 }
-
 .form-message.is-error {
     color: var(--red);
 }
-
 .form-message.is-valid {
     color: var(--green);
 }
-
 .preview-help {
     margin: 20px 0 0;
     padding-top: 13px;
@@ -312,12 +237,10 @@ body {
     font-size: 0.84rem;
     line-height: 1.7;
 }
-
-/* Saved contacts section */
+/* SAVED CONTACTS */
 .saved-section {
     margin: 36px 0 45px;
 }
-
 .saved-heading {
     display: flex;
     align-items: center;
@@ -325,15 +248,12 @@ body {
     gap: 16px;
     margin-bottom: 15px;
 }
-
 .saved-heading .eyebrow {
     margin-bottom: 4px;
 }
-
 .saved-heading h2 {
     font-size: 1.45rem;
 }
-
 .contact-count {
     display: inline-block;
     padding: 5px 10px;
@@ -345,8 +265,7 @@ body {
     font-weight: 600;
     white-space: nowrap;
 }
-
-/* Contacts table */
+/* CONTACTS TABLE */
 .contacts-table-wrap {
     width: 100%;
     overflow-x: auto;
@@ -354,13 +273,11 @@ body {
     border: 1px solid var(--border);
     border-radius: 7px;
 }
-
 .contacts-table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
 }
-
 .contacts-table th,
 .contacts-table td {
     padding: 13px 16px;
@@ -368,7 +285,6 @@ body {
     font-size: 0.88rem;
     vertical-align: middle;
 }
-
 .contacts-table th {
     background: #eff1ee;
     color: #59636b;
@@ -378,33 +294,89 @@ body {
     letter-spacing: 0.4px;
     white-space: nowrap;
 }
-
 .contacts-table tbody tr:last-child td {
     border-bottom: none;
 }
-
 .contacts-table tbody tr:hover {
     background: #fafbf9;
 }
-
 .contact-name {
     color: var(--navy);
     font-weight: 600;
 }
-
-/* Delete link */
+/* EDIT AND DELETE ACTIONS */
+.contact-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.edit-link {
+    color: var(--blue);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.edit-link:hover {
+    color: var(--blue-hover);
+    text-decoration: underline;
+}
 .delete-link {
     color: var(--red);
     font-size: 0.84rem;
     font-weight: 600;
     text-decoration: none;
 }
-
 .delete-link:hover {
     text-decoration: underline;
 }
-
-/* Empty contacts message */
+/* EDIT PAGE */
+.edit-card {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 45px;
+}
+.cancel-link {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+.cancel-link:hover {
+    color: var(--navy);
+    text-decoration: underline;
+}
+/* ABOUT PAGE */
+.about-card {
+    max-width: 800px;
+    margin: 0 auto 45px;
+    padding: 25px 27px;
+}
+.about-card h2 {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: 1.2rem;
+}
+.about-card h2:not(:first-child) {
+    margin-top: 24px;
+}
+.about-card p {
+    color: var(--muted);
+}
+.about-home-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 9px 14px;
+    background: var(--blue);
+    color: var(--white);
+    border-radius: 4px;
+    text-decoration: none;
+}
+.about-home-link:hover {
+    background: var(--blue-hover);
+}
+/* EMPTY CONTACTS MESSAGE */
 .empty-state {
     padding: 30px 20px;
     background: var(--white);
@@ -412,39 +384,29 @@ body {
     border-radius: 7px;
     text-align: center;
 }
-
-.empty-icon {
-    margin-bottom: 6px;
-    font-size: 1.8rem;
-}
-
 .empty-state h3 {
     margin: 0;
     color: var(--navy);
     font-size: 1.05rem;
 }
-
 .empty-state p {
     margin: 6px 0 0;
     color: var(--muted);
     font-size: 0.9rem;
 }
-
-/* Footer */
+/* FOOTER */
 .site-footer {
     padding: 18px 20px;
-    background: #ffffff;
+    background: var(--white);
     border-top: 1px solid var(--border);
     text-align: center;
 }
-
 .site-footer p {
     margin: 0;
     color: var(--muted);
     font-size: 0.83rem;
 }
-
-/* Responsive layout */
+/* RESPONSIVE LAYOUT */
 @media (max-width: 760px) {
     .site-header {
         padding: 16px 5%;
@@ -452,60 +414,63 @@ body {
         align-items: flex-start;
         gap: 12px;
     }
-
     .navigation {
         flex-wrap: wrap;
         justify-content: flex-start;
         gap: 22px;
     }
-
     .page-container {
         width: calc(100% - 32px);
     }
-
     .welcome-section {
         padding: 29px 0 23px;
     }
-
     .welcome-section h1 {
         font-size: 2rem;
     }
-
     .contact-workspace {
         grid-template-columns: 1fr;
         gap: 17px;
     }
-
     .form-card,
     .preview-card {
         padding: 22px;
     }
-
+    .edit-card,
+    .about-card {
+        padding: 22px;
+    }
     .saved-heading {
         align-items: flex-start;
         flex-direction: column;
         gap: 9px;
     }
-
     .contacts-table th,
     .contacts-table td {
         padding: 11px;
     }
+    .contact-actions {
+        gap: 9px;
+    }
 }
-
 @media (max-width: 380px) {
     .navigation {
         gap: 15px;
     }
-
     .form-card,
-    .preview-card {
+    .preview-card,
+    .edit-card,
+    .about-card {
         padding: 18px 15px;
     }
-
     .contacts-table th,
     .contacts-table td {
         padding: 9px;
         font-size: 0.8rem;
+    }
+    .contact-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
     }
 }

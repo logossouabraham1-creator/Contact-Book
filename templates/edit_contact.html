@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Contact | Contact Book</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- CONSISTENT NAVIGATION -->
+    <header class="site-header">
+        <a class="brand" href="/">Contact Book</a>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/contacts">Contacts</a>
+            <a href="/About">About</a>
+        </nav>
+    </header>
+
+    <main class="page-container">
+        <section class="welcome-section">
+            <p class="eyebrow">YOUR CONTACT BOOK</p>
+            <h1>Edit Contact</h1>
+            <p class="welcome-text">
+                Update the contact details below.
+            </p>
+        </section>
+
+        <section class="card form-card edit-card">
+            <div class="section-heading">
+                <h2>Contact Details</h2>
+                <p>Change the information you want to update.</p>
+            </div>
+
+            {% if error %}
+            <p class="form-message is-error" role="alert">
+                {{ error }}
+            </p>
+            {% endif %}
+
+            <form id="edit-contact-form" method="post" action="/edit/{{ index }}">
+                <div class="form-field">
+                    <label for="first_name">
+                        First name <span>*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="first_name"
+                        name="first_name"
+                        value="{{ contact['first_name'] }}"
+                        autocomplete="given-name"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="last_name">
+                        Last name <span>*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="last_name"
+                        name="last_name"
+                        value="{{ contact['last_name'] }}"
+                        autocomplete="family-name"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="email">
+                        Email address <span>*</span>
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ contact['email'] }}"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="phone">Phone number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value="{{ contact['phone'] }}"
+                        autocomplete="tel"
+                    >
+                </div>
+
+                <button class="primary-button" type="submit">
+                    Save Changes
+                </button>
+
+                <a class="cancel-link" href="/">
+                    Cancel
+                </a>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Contact Book · Keep your important connections close.</p>
+    </footer>
+</body>
+</html>

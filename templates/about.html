@@ -1,19 +1,59 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Saved Contacts</title>
-            <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    </head>
-    <body>
-        <nav class="navigate-about">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Contact Book</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/">Contact Book</a>
+
+        <nav class="navigation" aria-label="Main navigation">
             <a href="/">Home</a>
             <a href="/contacts">Contacts</a>
-            <a href="/About">About Us</a>
+            <a href="/About">About</a>
         </nav>
-        <div class="about-text">
-            <h1>About Us</h1>
-            <h2>Created in 2026</h2>
-            <p>@CB Limited.</p>
-        </div>
-    </body>
+    </header>
+
+    <main class="page-container">
+        <section class="welcome-section">
+            <p class="eyebrow">ABOUT THIS PROJECT</p>
+            <h1>About Contact Book</h1>
+            <p class="welcome-text">
+                A simple way to organise the people you know.
+            </p>
+        </section>
+
+        <section class="card about-card">
+            <h2>What is Contact Book?</h2>
+
+            <p>
+                Contact Book is a personal web application for storing
+                and managing people's contact information.
+            </p>
+
+            <h2>What can you do with it?</h2>
+
+            <p>
+                You can add new contacts, view saved details, update
+                existing information, and delete contacts you no longer need.
+            </p>
+
+            <h2>About this project</h2>
+
+            <p>
+                This project was built to practise Python, Flask, HTML,
+                CSS, and JavaScript by developing a useful application.
+            </p>
+
+            <a class="about-home-link" href="/">Return to Home</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Contact Book · Keep your important connections close.</p>
+    </footer>
+</body>
 </html>

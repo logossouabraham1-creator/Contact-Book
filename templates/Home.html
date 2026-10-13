@@ -16,6 +16,7 @@
             <a href="/About">About</a>
         </nav>
     </header>
+
     <main class="page-container">
         <!-- WELCOME SECTION -->
         <section class="welcome-section">
@@ -25,18 +26,18 @@
                 Keep the people who matter to you organised in one place.
             </p>
         </section>
+
         <!-- ADD CONTACT AND NAME PREVIEW -->
         <section class="contact-workspace" aria-label="Add a contact">
+
             <!-- LEFT SIDE: ADD CONTACT FORM -->
             <div class="card form-card">
                 <div class="section-heading">
                     <h2>Add a New Contact</h2>
-                    <p>
-                        Enter the details below to save a contact.
-                    </p>
+                    <p>Enter the details below to save a contact.</p>
                 </div>
+
                 <form id="contact-form" method="post" action="/contacts">
-                    <!-- FIRST NAME -->
                     <div class="form-field">
                         <label for="first_name">
                             First name <span>*</span>
@@ -50,7 +51,7 @@
                             required
                         >
                     </div>
-                    <!-- LAST NAME -->
+
                     <div class="form-field">
                         <label for="last_name">
                             Last name <span>*</span>
@@ -64,7 +65,7 @@
                             required
                         >
                     </div>
-                    <!-- EMAIL -->
+
                     <div class="form-field">
                         <label for="email">
                             Email address <span>*</span>
@@ -79,21 +80,17 @@
                         >
                     </div>
 
-                    <!-- PHONE -->
                     <div class="form-field">
-                        <label for="phone">
-                            Phone number
-                        </label>
+                        <label for="phone">Phone number</label>
                         <input
                             type="tel"
                             id="phone"
                             name="phone"
                             placeholder="e.g. 08012345678"
                             autocomplete="tel"
-                            required
                         >
                     </div>
-                    <!-- SUBMIT BUTTON -->
+
                     <button
                         id="add-button"
                         class="primary-button"
@@ -101,53 +98,47 @@
                     >
                         Add Contact
                     </button>
-                    <p class="required-note">
-                        * Required fields
-                    </p>
+
+                    <p class="required-note">* Required fields</p>
                 </form>
             </div>
-            <!-- RIGHT SIDE: NAME PREVIEW AND FORM STATUS -->
-            <aside
-                class="card preview-card"
-                aria-label="Contact preview and form status"
-            >
-                <p class="panel-label">
-                    NAME PREVIEW
-                </p>
+
+            <!-- RIGHT SIDE: NAME PREVIEW -->
+            <aside class="card preview-card" aria-label="Contact preview and form status">
+                <p class="panel-label">NAME PREVIEW</p>
+
                 <h2 id="name-preview">
                     Your full name will appear here.
                 </h2>
+
                 <div class="panel-divider"></div>
-                <p class="panel-label">
-                    FORM STATUS
-                </p>
-                <p
-                    id="form-message"
-                    class="form-message"
-                    aria-live="polite"
-                >
+
+                <p class="panel-label">FORM STATUS</p>
+
+                <p id="form-message" class="form-message" aria-live="polite">
                     Please complete all required fields.
                 </p>
+
                 <p class="preview-help">
-                    Your contact details will be added to your saved
-                    contacts when you submit the form.
+                    Your contact details will be added to your saved contacts
+                    when you submit the form.
                 </p>
             </aside>
         </section>
-        <!-- SAVED CONTACTS SECTION -->
+
+        <!-- SAVED CONTACTS -->
         <section class="saved-section">
             <div class="saved-heading">
                 <div>
-                    <p class="eyebrow">
-                        YOUR CONTACT BOOK
-                    </p>
+                    <p class="eyebrow">YOUR CONTACT BOOK</p>
                     <h2>Saved Contacts</h2>
                 </div>
+
                 <span class="contact-count">
                     {{ contacts|length }} saved
                 </span>
             </div>
-            <!-- SHOW CONTACTS WHEN THE LIST IS NOT EMPTY -->
+
             {% if contacts %}
             <div class="contacts-table-wrap">
                 <table class="contacts-table">
@@ -156,56 +147,62 @@
                             <th>Name</th>
                             <th>Email</th>
                             <th>Phone</th>
-                            <th>Action</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
+
                     <tbody>
                         {% for person in contacts %}
                         <tr>
-                            <!-- CONTACT NAME -->
                             <td class="contact-name">
                                 {{ person["first_name"] }}
                                 {{ person["last_name"] }}
                             </td>
-                            <!-- CONTACT EMAIL -->
+
+                            <td>{{ person["email"] }}</td>
+
+                            <td>{{ person["phone"] or "—" }}</td>
+
                             <td>
-                                {{ person["email"] }}
-                            </td>
-                            <!-- CONTACT PHONE -->
-                            <td>
-                                {{ person["phone"] or "—" }}
-                            </td>
-                            <!-- DELETE CONTACT -->
-                            <td>
-                                <a
-                                    class="delete-link"
-                                    href="/delete/{{ loop.index0 }}"
-                                    onclick="return confirm('Are you sure you want to delete this contact?')"
-                                >
-                                    Delete
-                                </a>
+                                <div class="contact-actions">
+                                    <a
+                                        class="edit-link"
+                                        href="/edit/{{ loop.index0 }}"
+                                    >
+                                        Edit
+                                    </a>
+
+                                    <a
+                                        class="delete-link"
+                                        href="/delete/{{ loop.index0 }}"
+                                        onclick="return confirm('Are you sure you want to delete this contact?')"
+                                    >
+                                        Delete
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
-            <!-- SHOW THIS WHEN THERE ARE NO CONTACTS -->
+
             {% else %}
             <div class="empty-state">
                 <h3>No contacts yet</h3>
                 <p>
-                    Your saved contacts will appear here after
-                    you add your first one.
+                    Your saved contacts will appear here after you add your first one.
                 </p>
             </div>
             {% endif %}
         </section>
     </main>
+
     <!-- FOOTER -->
     <footer class="site-footer">
         <p>Contact Book · Keep your important connections close.</p>
     </footer>
+
     <!-- JAVASCRIPT -->
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
