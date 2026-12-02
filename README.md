@@ -1,14 +1,14 @@
 Contact Book
 
-A simple web-based Contact Book application built with Python and Flask. The application allows users to add and manage contact information through an easy-to-use interface.
+A simple web-based Contact Book application built with Python and Flask. It provides a basic interface for adding contact information and displaying a list of submitted contacts.
 
 Features
 
 - Add new contacts.
-- Store first names and last names.
-- Save email addresses and phone numbers.
-- Display a list of saved contacts.
-- Simple and user-friendly interface.
+- Enter first and last names.
+- Enter email addresses.
+- Enter phone numbers.
+- Display submitted contacts on the homepage.
 
 Technologies Used
 
@@ -16,9 +16,9 @@ Technologies Used
 - Flask – Web framework.
 - HTML – Page structure.
 - CSS – Styling and presentation.
-- Jinja2 – Dynamic HTML rendering.
+- Jinja2 – Dynamic rendering of contact information.
 
-Getting Started
+Development Setup
 
 1. Clone the repository
 
@@ -30,11 +30,9 @@ cd contact-book
 
 3. Create a virtual environment
 
-python -m venv env
+python3 -m venv env
 
 4. Activate the virtual environment
-
-On Linux/macOS:
 
 source env/bin/activate
 
@@ -50,20 +48,16 @@ Open your browser and visit:
 
 http://127.0.0.1:5000
 
-Project Purpose
+Storage
 
-This project was developed as a practical exercise in web development, applying Python programming, Flask, HTML, CSS, and basic web application concepts.
+Contacts are currently stored in an in-memory Python list. They are not permanently saved and will be lost when the application restarts.
 
-Future Improvements
+Author
 
-- Edit existing contacts.
-- Delete contacts.
-- Search and filter contacts.
-- Store contacts permanently using a database.
-- Add user authentication.
+Abraham Logossou
 
----
+GitHub: "@logossouabraham1-creator" (https://github.com/logossouabraham1-creator)
 
-Author: Abraham Logossou
+Repository
 
-GitHub: https://github.com/logossouabraham1-creator
+"Contact Book – GitHub Repository" (YOUR_REPOSITORY_URL)
