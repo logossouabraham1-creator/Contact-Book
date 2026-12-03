@@ -48,6 +48,8 @@ Open your browser and visit:
 
 http://127.0.0.1:5000
 
+Or visit: https://contact-book-1-lady.onrender.com/
+
 Storage
 
 Contacts are currently stored in an in-memory Python list. They are not permanently saved and will be lost when the application restarts.
