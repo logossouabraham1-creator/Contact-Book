@@ -22,7 +22,7 @@ Development Setup
 
 1. Clone the repository
 
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/logossouabraham1-creator/Contact-Book/
 
 2. Navigate into the project directory
 
@@ -59,7 +59,3 @@ Author
 Abraham Logossou
 
 GitHub: "@logossouabraham1-creator" (https://github.com/logossouabraham1-creator)
-
-Repository
-
-"Contact Book – GitHub Repository" (YOUR_REPOSITORY_URL)
