@@ -1,0 +1,22 @@
+# Python virtual environments
+env/
+env-old-*/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Test files
+.pytest_cache/
+.coverage
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Local backup copies
+*.before-post-delete
+
+# Local backup copies
+*.before-post-delete

@@ -39,7 +39,11 @@
             </p>
             {% endif %}
 
-            <form id="edit-contact-form" method="post" action="/edit/{{ index }}">
+            <form
+                id="edit-contact-form"
+                method="post"
+                action="/edit/{{ contact_id }}"
+            >
                 <div class="form-field">
                     <label for="first_name">
                         First name <span>*</span>
@@ -88,7 +92,7 @@
                         type="tel"
                         id="phone"
                         name="phone"
-                        value="{{ contact['phone'] }}"
+                        value="{{ contact['phone'] or '' }}"
                         autocomplete="tel"
                     >
                 </div>

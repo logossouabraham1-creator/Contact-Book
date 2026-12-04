@@ -1,21 +1,33 @@
-from flask import Flask, render_template, request, redirect
+from flask import Flask, render_template, request, redirect, url_for
+
+from database import (
+    init_db,
+    get_all_contacts,
+    get_contact,
+    add_contact as db_add_contact,
+    update_contact as db_update_contact,
+    delete_contact as db_delete_contact
+)
+
 
 app = Flask(__name__)
 
-# Temporary storage for contacts
-contact_list = []
+# Create the database table if it does not exist
+init_db()
 
 
 # HOME PAGE
 @app.route("/")
 def home():
-    return render_template("Home.html", contacts=contact_list)
+    contacts = get_all_contacts()
+    return render_template("Home.html", contacts=contacts)
 
 
 # CONTACTS PAGE
 @app.route("/contacts")
 def contacts():
-    return render_template("Home.html", contacts=contact_list)
+    contacts = get_all_contacts()
+    return render_template("Home.html", contacts=contacts)
 
 
 # ADD A CONTACT
@@ -26,84 +38,67 @@ def add_contact():
     email = request.form.get("email", "").strip()
     phone = request.form.get("phone", "").strip()
 
-    # Check required fields
     if not first_name or not last_name or not email:
-        return redirect("/")
+        return redirect(url_for("home"))
 
-    # Create the contact
-    contact = {
-        "first_name": first_name,
-        "last_name": last_name,
-        "email": email,
-        "phone": phone
-    }
+    db_add_contact(first_name, last_name, email, phone)
 
-    # Save the contact
-    contact_list.append(contact)
-
-    return redirect("/")
+    return redirect(url_for("home"))
 
 
 # EDIT A CONTACT
-@app.route("/edit/<int:index>", methods=["GET", "POST"])
-def edit_contact(index):
+@app.route("/edit/<int:contact_id>", methods=["GET", "POST"])
+def edit_contact_page(contact_id):
+    contact = get_contact(contact_id)
 
-    # Check whether the requested contact exists
-    if not 0 <= index < len(contact_list):
-        return redirect("/")
+    if contact is None:
+        return redirect(url_for("home"))
 
-    # Get the existing contact
-    contact = contact_list[index]
-
-    # Process the edit form when submitted
     if request.method == "POST":
-
         first_name = request.form.get("first_name", "").strip()
         last_name = request.form.get("last_name", "").strip()
         email = request.form.get("email", "").strip()
         phone = request.form.get("phone", "").strip()
 
-        # Collect the submitted details
         updated_contact = {
+            "id": contact_id,
             "first_name": first_name,
             "last_name": last_name,
             "email": email,
             "phone": phone
         }
 
-        # Make sure required fields are completed
         if not first_name or not last_name or not email:
             return render_template(
                 "edit_contact.html",
                 contact=updated_contact,
-                index=index,
+                contact_id=contact_id,
                 error="Please complete all required fields."
             )
 
-        # Replace the old contact with the updated details
-        contact_list[index] = updated_contact
+        db_update_contact(
+            contact_id,
+            first_name,
+            last_name,
+            email,
+            phone
+        )
 
-        # Return to the contact list
-        return redirect("/")
+        return redirect(url_for("home"))
 
-    # Display the edit form for a GET request
     return render_template(
         "edit_contact.html",
         contact=contact,
-        index=index,
+        contact_id=contact_id,
         error=None
     )
 
 
 # DELETE A CONTACT
-@app.route("/delete/<int:index>")
-def delete_contact(index):
-
-    # Check that the contact exists before deleting
-    if 0 <= index < len(contact_list):
-        contact_list.pop(index)
-
-    return redirect("/")
+@app.route("/delete/<int:contact_id>", methods=["POST"])
+def delete_contact_page(contact_id):
+    db_delete_contact(contact_id)
+    return redirect(url_for("home"))
 
 
 # ABOUT PAGE
